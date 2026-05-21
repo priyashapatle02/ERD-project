@@ -1,0 +1,445 @@
+/* UNIFIED SEAMLESS LEGEND - ONE SINGLE CARD */
+.erd-legend {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  width: 220px; /* Fixed width to prevent glitching */
+  transition: all 0.2s ease;
+  overflow: visible; /* Allow header to be visible */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Standalone legend (not in header) - ABSOLUTE positioning */
+.erd-legend:not(.in-header) {
+  position: absolute;
+  top: 70px;
+  right: 16px;
+  z-index: 1001;
+}
+
+/* Header legend - RELATIVE positioning, stays in header */
+.erd-legend.in-header {
+  position: relative;
+  z-index: 1;
+}
+
+/* Legend Header - Always visible, part of the single card */
+.legend-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--bg-primary);
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid transparent;
+  min-height: 40px;
+  flex-shrink: 0; /* Prevent header from being compressed */
+  border-radius: 6px; /* Match parent border radius */
+}
+
+/* .legend-header:hover {
+  background-color: var(--bg-hover);
+} */
+
+/* When expanded, only round top corners and add border */
+.erd-legend.expanded .legend-header {
+  border-bottom-color: var(--border-color);
+  border-radius: 6px 6px 0 0; /* Only top corners when expanded */
+}
+
+.legend-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block !important; /* Force display */
+  visibility: visible !important; /* Force visibility */
+}
+
+.legend-toggle {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  display: flex !important; /* Force display */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  visibility: visible !important; /* Force visibility */
+}
+
+.legend-toggle:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Legend Items - Part of the same single card, no absolute positioning */
+.legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px; /* Reduced from 4px for even tighter spacing */
+  padding: 8px 12px;
+  background-color: var(--bg-primary);
+  max-height: 400px;
+  overflow-y: auto;
+  animation: slideDown 0.2s ease;
+  border-radius: 0 0 6px 6px; /* Only bottom corners for items */
+}
+
+/* Custom scrollbar for legend items */
+.legend-items::-webkit-scrollbar {
+  width: 6px;
+}
+
+.legend-items::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+.legend-items::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.legend-items::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 400px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+
+
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap; /* Keep text on one line */
+}
+
+/* Clickable legend items for relationship creation */
+.legend-item-clickable {
+  cursor: pointer !important; /* Force pointer cursor */
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  user-select: none; /* Prevent text selection */
+}
+
+.legend-item-clickable:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  cursor: pointer !important; /* Ensure pointer on hover */
+  transform: translateX(2px); /* Slight movement to show it's interactive */
+}
+
+.legend-item-clickable.legend-item-selected {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+  color: var(--text-primary);
+  cursor: pointer !important;
+}
+
+.legend-item-clickable.legend-item-selected .legend-line-sample svg line,
+.legend-item-clickable.legend-item-selected .legend-line-sample svg circle {
+  stroke: #3b82f6;
+}
+
+/* Ensure SVG elements don't block pointer cursor */
+.legend-line-sample svg {
+  pointer-events: none;
+}
+
+.legend-item span {
+  white-space: nowrap; /* Prevent text wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1); /* Subtle line that works in both themes */
+  margin: 6px 0;
+  flex-shrink: 0; /* Prevent divider from being compressed */
+}
+
+/* Light theme - slightly darker divider */
+:root[data-theme="light"] .legend-divider {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme - subtle lighter divider */
+:root[data-theme="dark"] .legend-divider {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.legend-section-title {
+  font-size: 10px;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 2px; /* Reduced from 3px */
+  margin-top: 0px; /* Reduced from 1px */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legend-instruction {
+  padding: 6px 8px;
+  background-color: rgba(147, 51, 234, 0.1);
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.legend-line-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.legend-table-sample {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .erd-legend:not(.in-header) {
+    right: 12px;
+    top: 12px;
+    width: 180px; /* Fixed width */
+  }
+}
+
+@media (max-width: 900px) {
+  .erd-legend:not(.in-header) {
+    right: 8px;
+    top: 8px;
+    width: 160px; /* Fixed width */
+  }
+  
+  .legend-item {
+    font-size: 10px;
+    gap: 6px;
+  }
+  
+  .legend-header {
+    padding: 8px 10px;
+  }
+  
+  .legend-items {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .erd-legend:not(.in-header) {
+    right: 4px;
+    top: 4px;
+    width: 140px; /* Fixed width */
+  }
+  
+  .legend-item {
+    font-size: 9px;
+    gap: 4px;
+  }
+  
+  .legend-header {
+    padding: 6px 8px;
+  }
+  
+  .legend-items {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+}
+
+/* Relationship Help Notification */
+.relationship-help-notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  z-index: 10000;
+  max-width: 320px;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.help-notification-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-notification-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.help-notification-text strong {
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.help-notification-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.help-notification-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.help-notification-btn-primary {
+  background: white;
+  color: #667eea;
+}
+
+.help-notification-btn-primary:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.help-notification-btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.help-notification-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .relationship-help-notification {
+    top: 60px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN FOR LEGEND - ONLY FOR SMALL SCREENS
+   ======================================== */
+
+/* Small Laptops (1280px - 1365px) and below */
+@media (max-width: 1365px) {
+  .erd-legend {
+    width: 200px;
+  }
+  
+  .legend-header {
+    padding: 8px 10px;
+  }
+  
+  .legend-title {
+    font-size: 10px;
+  }
+  
+  .legend-items {
+    padding: 7px 10px;
+    gap: 2px;
+  }
+  
+  .legend-item {
+    font-size: 10px;
+    gap: 6px;
+  }
+  
+  .legend-section-title {
+    font-size: 9px;
+  }
+}
+
+/* Very Small Laptops (1024px - 1279px) */
+@media (max-width: 1279px) {
+  .erd-legend {
+    width: 180px;
+  }
+  
+  .legend-header {
+    padding: 7px 8px;
+  }
+  
+  .legend-title {
+    font-size: 9px;
+  }
+  
+  .legend-items {
+    padding: 6px 8px;
+    gap: 2px;
+  }
+  
+  .legend-item {
+    font-size: 9px;
+    gap: 5px;
+  }
+  
+  .legend-section-title {
+    font-size: 8px;
+  }
+  
+  .legend-line-sample {
+    width: 25px;
+    height: 10px;
+  }
+  
+  .legend-table-sample {
+    width: 16px;
+    height: 16px;
+  }
+}

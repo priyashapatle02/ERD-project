@@ -1,0 +1,321 @@
+.canvas-controls {
+  position: fixed;
+  bottom: var(--spacing-md);
+  left: calc(280px + 48px + var(--spacing-md));
+  display: flex;
+  gap: 6px; /* Reduced gap between buttons */
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 6px; /* More padding from container edge */
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
+  transition: left 0.3s ease;
+}
+
+.canvas-controls.collapsed {
+  left: calc(48px + var(--spacing-md));
+}
+
+.canvas-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; /* Reduced from 40px to match vertical toolbar */
+  height: 36px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 16px;
+}
+
+.canvas-control-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.canvas-control-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.canvas-control-button.compare-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid #3b82f6;
+  cursor: pointer !important; /* Force pointer cursor */
+}
+
+.canvas-control-button.compare-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border: 1px solid #3b82f6;
+}
+
+.canvas-control-button.compare-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed !important;
+}
+
+.compare-button-text {
+  white-space: nowrap;
+}
+
+.canvas-control-button.layout-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.canvas-control-button.layout-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.canvas-control-button.layout-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+}
+
+.layout-button-text {
+  white-space: nowrap;
+}
+
+.layout-icon {
+  font-size: 18px;
+}
+
+.canvas-control-button.reset-layout-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.canvas-control-button.reset-layout-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.canvas-control-button.reset-layout-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+}
+
+.reset-layout-button-text {
+  white-space: nowrap;
+}
+
+/* Export PDF Button */
+.canvas-control-button.export-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid #10b981;
+  cursor: pointer !important;
+}
+
+.canvas-control-button.export-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border: 1px solid #10b981;
+}
+
+.canvas-control-button.export-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed !important;
+}
+
+.export-button-text {
+  white-space: nowrap;
+}
+
+/* Save Button Styles */
+.canvas-control-button.save-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  cursor: pointer !important;
+  position: relative;
+}
+
+.canvas-control-button.save-button.has-changes {
+  border-color: #22c55e;
+  background-color: rgba(34, 197, 94, 0.05);
+  animation: savePulse 2s ease-in-out infinite;
+}
+
+.canvas-control-button.save-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: #22c55e;
+}
+
+.canvas-control-button.save-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed !important;
+}
+
+.save-button-text {
+  white-space: nowrap;
+}
+
+.unsaved-indicator {
+  color: #22c55e;
+  font-size: 8px;
+  margin-left: 4px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes savePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Refresh Button Styles */
+.canvas-control-button.refresh-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.canvas-control-button.refresh-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: #3b82f6;
+}
+
+.canvas-control-button.refresh-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.refresh-button-text {
+  white-space: nowrap;
+}
+
+/* Export Button Styles */
+.canvas-control-button.export-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.canvas-control-button.export-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.canvas-control-button.export-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.export-button-text {
+  white-space: nowrap;
+}
+
+/* Sync Button Styles */
+.canvas-control-button.sync-button {
+  width: auto;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-primary);
+  border: 1px solid #8b5cf6;
+  cursor: pointer !important;
+}
+
+.canvas-control-button.sync-button:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border: 1px solid #8b5cf6;
+}
+
+.canvas-control-button.sync-button:disabled {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-disabled);
+  cursor: not-allowed !important;
+}
+
+.sync-button-text {
+  white-space: nowrap;
+}
+
+.canvas-btn-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: canvas-btn-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes canvas-btn-spin {
+  to { transform: rotate(360deg); }
+}

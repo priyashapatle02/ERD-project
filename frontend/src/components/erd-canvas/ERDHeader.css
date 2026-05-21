@@ -1,0 +1,1558 @@
+.erd-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box; /* Include border in height calculation */
+}
+
+.erd-header-content {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  gap: 16px;
+  max-width: 100%;
+  overflow: visible; /* Allow dropdowns to expand */
+  min-width: 0; /* Allow flex children to shrink */
+}
+.erd-header.schema-collapsed .erd-header-content {
+  gap: 0px; /* Reduced from 16px to 8px */
+}
+
+/* Search Section - Carousel Style */
+.erd-search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1; /* Take available space */
+  min-width: 200px; /* Reduced minimum width for narrow viewports */
+  max-width: 600px; /* Maximum width */
+  flex-shrink: 1; /* Allow shrinking */
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Expanded carousel when schema is collapsed */
+.erd-header.schema-collapsed .erd-search-section {
+  max-width: 700px; /* Larger max width when schema is collapsed */
+}
+
+/* Responsive breakpoints for search section */
+@media (max-width: 1400px) {
+  .erd-search-section {
+    max-width: 500px;
+  }
+  
+  .erd-header.schema-collapsed .erd-search-section {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .erd-search-section {
+    max-width: 400px;
+    min-width: 250px;
+  }
+  
+  .erd-header.schema-collapsed .erd-search-section {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 900px) {
+  .erd-search-section {
+    max-width: 350px;
+    min-width: 200px;
+  }
+  
+  .erd-header-content {
+    gap: 12px;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .erd-search-section {
+    max-width: 250px;
+    min-width: 150px;
+  }
+  
+  .erd-header-content {
+    gap: 8px;
+    padding: 0 8px;
+  }
+}
+
+.search-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 4px 8px;
+  gap: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.search-input-wrapper:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Chips inside search bar */
+.search-chips-container {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  max-width: 200px; /* Limit width to allow space for input */
+  flex-shrink: 0;
+}
+
+.search-chips-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.search-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--primary-bg);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 2px 6px 2px 8px;
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.search-chip:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.search-chip-text {
+  user-select: none;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-chip-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.search-chip-remove:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.search-chip:hover .search-chip-remove:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.table-search-input {
+  flex: 1;
+  min-width: 120px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  user-select: text;
+  box-shadow: none;
+}
+
+.table-search-input:focus {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.table-search-input::placeholder {
+  color: var(--text-secondary);
+  user-select: none;
+  pointer-events: none;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1001;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.search-dropdown-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.search-dropdown-item:hover {
+  background: var(--bg-secondary);
+}
+
+.search-dropdown-item:last-child {
+  border-radius: 0 0 6px 6px;
+}
+
+/* Filter Section */
+.erd-filter-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Add extra gap when schema is collapsed */
+.erd-header.schema-collapsed .erd-filter-section {
+  margin-left: 32px; /* Add gap between search and children when collapsed */
+}
+
+/* Filter Dropdown (like Legend) */
+.filter-dropdown {
+  position: relative;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  min-width: 320px; /* Increased width to accommodate both button groups */
+  z-index: 1001;
+}
+
+.filter-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.filter-dropdown-header:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Expanded state styling for seamless connection */
+.filter-dropdown.expanded .filter-dropdown-header {
+  border-bottom: none; /* Remove border when expanded to create seamless connection */
+  border-radius: 6px 6px 0 0; /* Round only top corners when expanded */
+}
+
+.filter-dropdown-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-dropdown-toggle {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.filter-dropdown-toggle:hover {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.filter-dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  z-index: 1002;
+  animation: fadeIn 0.2s ease;
+  width: 100%; /* Match parent width exactly */
+  box-sizing: border-box; /* Include borders in width calculation */
+  margin-top: -1px; /* Overlap by 1px to create seamless connection */
+}
+
+.filter-table-list {
+  max-height: 300px; /* Increased height for better visibility */
+  overflow-y: auto;
+  overflow-x: auto; /* Add horizontal scroll */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.filter-table-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+  user-select: none;
+  transition: background-color 0.2s ease;
+  min-width: max-content; /* Prevent shrinking */
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+.filter-table-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.filter-table-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.filter-table-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.filter-table-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap; /* Prevent wrapping */
+  overflow: visible; /* Allow overflow to be scrollable */
+  text-overflow: clip; /* Don't truncate, let it scroll */
+  min-width: max-content; /* Ensure full width */
+}
+
+.filter-table-context {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-style: italic;
+  white-space: nowrap; /* Prevent wrapping */
+  overflow: visible; /* Allow overflow to be scrollable */
+  text-overflow: clip; /* Don't truncate, let it scroll */
+}
+
+/* Remove old filter group styles */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.filter-checkboxes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* For filter groups, stack checkboxes vertically if there are many */
+.filter-group .filter-checkboxes {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* If only 1-2 items, keep horizontal */
+.filter-group .filter-checkboxes:has(label:nth-child(-n+2):last-child) {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.filter-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.filter-checkbox input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filter-checkbox:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkbox-label {
+  font-weight: 500;
+}
+
+.show-all-button {
+  height: 36px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap; /* Prevent text wrapping */
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.show-all-button:hover {
+  background: var(--primary-hover);
+}
+
+.show-all-button:active {
+  transform: translateY(1px);
+}
+
+/* Legend Section */
+.erd-legend-section {
+  margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start; /* Align to top instead of center */
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: fit-content;
+  height: 100%; /* Take full header height */
+  padding: 10px 0; /* Add vertical padding */
+}
+
+/* Responsive adjustments for legend section */
+@media (max-width: 900px) {
+  .erd-legend-section {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .erd-legend-section {
+    gap: 6px;
+  }
+}
+
+/* Responsive adjustments for filter dropdown */
+@media (max-width: 1024px) {
+  .filter-dropdown {
+    min-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .filter-checkboxes {
+    gap: 8px;
+  }
+  
+  .checkbox-label {
+    font-size: 13px;
+  }
+  
+  .show-all-button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .filter-dropdown {
+    min-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-dropdown {
+    min-width: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .filter-dropdown {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-dropdown {
+    min-width: 180px;
+  }
+  
+  .show-all-button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Hierarchy display styles */
+.hierarchy-group {
+  margin-bottom: 12px;
+}
+
+.hierarchy-parent-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.hierarchy-item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Base styles for filter table items */
+.filter-table-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-primary);
+  user-select: none;
+  transition: background-color 0.2s ease;
+  min-width: max-content;
+  white-space: nowrap;
+}
+
+/* Hierarchy depth styling with proper tree lines */
+.hierarchy-depth-0 .filter-table-item {
+  padding-left: 12px;
+}
+
+.hierarchy-depth-1 .filter-table-item {
+  padding-left: 40px;
+  font-size: 11px;
+}
+
+.hierarchy-depth-2 .filter-table-item {
+  padding-left: 60px;
+  font-size: 10px;
+}
+
+.hierarchy-depth-3 .filter-table-item {
+  padding-left: 80px;
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+/* Vertical connecting lines */
+.hierarchy-depth-1::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+.hierarchy-depth-2::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+.hierarchy-depth-3::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+/* Horizontal connecting lines */
+.hierarchy-depth-1 .filter-table-item::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+.hierarchy-depth-2 .filter-table-item::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+.hierarchy-depth-3 .filter-table-item::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background-color: #666666;
+  z-index: 1;
+}
+
+/* Ensure content appears above lines */
+.filter-table-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.filter-table-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  min-width: max-content;
+}
+
+.filter-table-context {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-style: italic;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Different styling for hierarchy levels */
+.hierarchy-depth-1 .filter-table-name,
+.hierarchy-depth-2 .filter-table-name,
+.hierarchy-depth-3 .filter-table-name {
+  color: var(--text-secondary);
+}
+
+.hierarchy-depth-0 .filter-table-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Custom scrollbar for filter dropdown */
+.filter-table-list::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.filter-table-list::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+.filter-table-list::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.filter-table-list::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Hierarchy Toggle Buttons */
+.hierarchy-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduced gap to fit better */
+  margin: 8px 12px;
+  background: transparent;
+  flex-wrap: wrap; /* Allow wrapping if needed */
+  justify-content: flex-start;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Reduced gap inside groups */
+  padding: 4px 6px; /* Reduced padding */
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.hide-direct-checkbox,
+.hide-nested-checkbox {
+  width: 14px; /* Slightly smaller checkbox */
+  height: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.hide-direct-checkbox:disabled,
+.hide-nested-checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hierarchy-toggle-btn {
+  padding: 4px 8px; /* Reduced padding */
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 10px; /* Slightly smaller font */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px; /* Reduced letter spacing */
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.hierarchy-toggle-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-radius: 3px;
+}
+
+.hierarchy-toggle-btn.active {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.hierarchy-toggle-btn.active:hover {
+  background: var(--primary-hover);
+}
+[data-theme="dark"] .erd-header {
+  background: var(--bg-primary);
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .table-search-input {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .search-dropdown {
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .search-dropdown-item:hover {
+  background: var(--bg-secondary);
+}
+
+/* Modern Search Container */
+.modern-search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 8px 16px;
+  height: 44px;
+  width: 100%;
+  max-width: 100%; /* Use full available width */
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  min-width: 0; /* Allow shrinking below content size */
+  cursor: pointer; /* Pointer cursor on container */
+}
+
+.modern-search-container:focus-within {
+    border-color: var(--primary); /* Keep same border color on focus */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow instead of blue */
+}
+
+/* Search Icon Image */
+.search-icon-img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+/* Make search icon white/lighter in dark theme */
+[data-theme="dark"] .search-icon-img {
+  filter: invert(1) brightness(1.2);
+  opacity: 0.8;
+}
+
+/* Modern Search Input */
+.modern-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  font-weight: 400;
+  box-shadow: none; /* Remove any box shadow */
+  min-width: 0; /* Allow input to shrink below its content */
+  width: 100%; /* Take full available space */
+  cursor: pointer !important; /* Force pointer cursor on hover */
+}
+
+/* Extra specific rule to override browser defaults */
+input.modern-search-input:not(:focus) {
+  cursor: pointer !important;
+}
+
+.modern-search-input:focus {
+  cursor: text !important; /* Change to text cursor when focused/typing */
+  outline: none !important; /* Remove blue outline */
+  border: none !important; /* Remove any border */
+  box-shadow: none !important; /* Remove any box shadow */
+}
+
+.modern-search-input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* Modern Dropdown Button */
+.modern-dropdown-button {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modern-dropdown-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+
+.modern-dropdown-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Responsive carousel sizing */
+@media (max-width: 1200px) {
+  .table-carousel-container {
+    min-width: 200px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 900px) {
+  .table-carousel-container {
+    min-width: 180px;
+    gap: 4px;
+    padding: 4px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .table-carousel-container {
+    min-width: 150px;
+    gap: 4px;
+  }
+}
+
+/* Chips Overlay - Appears below search bar */
+.chips-overlay {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1001;
+  max-width: 100%; /* Use full available width */
+  min-width: 0; /* Allow shrinking */
+}
+
+/* Chips Container - Single row with horizontal scroll */
+.chips-container {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap; /* Prevent wrapping - keep in single row */
+  overflow-x: hidden; /* Hide scroll by default */
+  overflow-y: hidden; /* Hide vertical scroll */
+  max-height: none; /* Remove max height */
+  scrollbar-width: none; /* Hide scrollbar for Firefox */
+  -ms-overflow-style: none; /* Hide scrollbar for IE/Edge */
+  scroll-behavior: smooth; /* Smooth scrolling */
+  padding: 2px 0; /* Small padding for better scroll experience */
+  position: relative; /* For positioning the +X more button */
+}
+
+/* Show scrollbar when expanded */
+.chips-container.show-all {
+  overflow-x: auto; /* Enable horizontal scrolling when showing all */
+  scrollbar-width: thin; /* Show thin scrollbar for Firefox */
+  -ms-overflow-style: auto; /* Show scrollbar for IE/Edge */
+}
+
+/* Show scrollbar for Chrome/Safari/Opera when expanded */
+.chips-container.show-all::-webkit-scrollbar {
+  display: block;
+  height: 6px;
+}
+
+.chips-container.show-all::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+.chips-container.show-all::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.chips-container.show-all::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Hide scrollbar for Chrome/Safari/Opera by default */
+.chips-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Wrapper for chips to allow proper scrolling */
+.chips-wrapper {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Chip Items */
+.chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 4px 8px 4px 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0; /* Prevent chips from shrinking */
+}
+
+.chip-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.chip-item.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+  font-weight: 600;
+}
+
+.chip-item.active:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 3px 10px rgba(59, 130, 246, 0.3);
+}
+
+.chip-text {
+  user-select: none;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chip-remove:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.chip-item.active .chip-remove:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.chip-item:not(.active):hover .chip-remove:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* +X more button */
+.chip-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-left: auto; /* Push to the right */
+  position: sticky; /* Stick to the right edge */
+  right: 0; /* Stick to right */
+  background: var(--bg-primary); /* Match overlay background */
+  z-index: 1; /* Above chips */
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.05); /* Subtle shadow to show it's on top */
+}
+
+.chip-more-button:hover {
+  background: var(--bg-hover);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: -4px 0 8px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+
+/* Add Dropdown - Below chips overlay */
+.carousel-add-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1003; /* Above chips */
+  max-height: 400px;
+  overflow: hidden;
+  max-width: 100%; /* Use full available width */
+  min-width: 0; /* Allow shrinking */
+}
+
+/* Adjust dropdown position when chips are visible */
+.erd-search-section:has(.chips-overlay) .carousel-add-dropdown {
+  top: calc(100% + 60px); /* Below chips overlay (44px search + 8px gap + 40px chips + 8px gap) */
+}
+
+.carousel-search-results {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Search results header */
+.search-results-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #dbeafe;
+  border-bottom: none;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-search-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.carousel-search-item:hover {
+  background: var(--bg-hover);
+}
+
+/* Table result styling - Simple and clean */
+.table-result {
+  font-weight: 600;
+  padding: 10px 16px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.table-result:hover {
+  background: var(--bg-hover);
+  border-left-color: #3b82f6;
+}
+
+/* Column result styling - More detailed with clear separation */
+.column-result {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+  background: var(--bg-primary);
+  transition: all 0.2s ease;
+}
+
+.column-result:hover {
+  background: var(--bg-hover);
+  border-left-color: #8b5cf6;
+}
+
+.column-table-name {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.column-separator {
+  color: var(--text-tertiary);
+  font-weight: bold;
+}
+
+.column-name {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.column-type {
+  color: var(--text-tertiary);
+  font-size: 11px;
+  margin-left: 4px;
+  font-style: italic;
+}
+
+/* No results message */
+.no-results {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Add visual separator between sections */
+.search-results-header:not(:first-child) {
+  margin-top: 4px;
+  border-top: none;
+}
+
+/* Dark theme adjustments for search headers */
+[data-theme="dark"] .search-results-header {
+  background: #1e3a8a;
+  color: #dbeafe;
+}
+
+/* Manage Dropdown - Overlay style */
+.carousel-manage-dropdown {
+  position: absolute;
+  top: calc(100% + 8px); /* 8px gap below search bar */
+  right: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; /* Rounded for modern look */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); /* Elevated shadow */
+  z-index: 1002;
+  min-width: 220px;
+}
+
+.carousel-manage-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.carousel-manage-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.carousel-manage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease;
+}
+
+.carousel-manage-item:hover {
+  background: var(--bg-hover);
+}
+
+.carousel-manage-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.carousel-manage-name.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.carousel-manage-name:hover {
+  color: var(--primary);
+}
+
+.carousel-manage-remove {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 2px;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.carousel-manage-remove:hover {
+  background: var(--danger-bg);
+  color: var(--danger-color);
+}
+
+.carousel-clear-all {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--danger-bg);
+  border: none;
+  border-top: 1px solid var(--border-color);
+  color: var(--danger-color);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.carousel-clear-all:hover {
+  background: var(--danger-color);
+  color: white;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN FOR DIFFERENT LAPTOP SCREENS
+   ======================================== */
+
+/* Large Laptops (1600px - 1920px+) - Default styles above work well */
+
+/* Medium Laptops (1366px - 1599px) - Most common laptop size */
+@media (max-width: 1599px) {
+  .erd-header-content {
+    padding: 0 12px;
+    gap: 12px;
+  }
+  
+  .erd-search-section {
+    max-width: 500px;
+    min-width: 180px;
+  }
+  
+  .modern-search-container {
+    height: 40px;
+    padding: 6px 14px;
+  }
+  
+  .show-all-button {
+    height: 34px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+  
+  .filter-dropdown {
+    min-width: 280px;
+  }
+}
+
+/* Small Laptops (1280px - 1365px) - HP, some ThinkPads */
+@media (max-width: 1365px) {
+  .erd-header {
+    height: 56px;
+  }
+  
+  .erd-header-content {
+    padding: 0 10px;
+    gap: 10px;
+  }
+  
+  .erd-search-section {
+    max-width: 400px;
+    min-width: 160px;
+  }
+  
+  .modern-search-container {
+    height: 38px;
+    padding: 6px 12px;
+    gap: 10px;
+  }
+  
+  .modern-search-input {
+    font-size: 13px;
+  }
+  
+  .search-icon-img {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .show-all-button {
+    height: 32px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  .filter-dropdown {
+    min-width: 260px;
+  }
+  
+  .filter-dropdown-title {
+    font-size: 10px;
+  }
+  
+  .erd-legend-section {
+    gap: 10px;
+  }
+}
+
+/* Very Small Laptops (1024px - 1279px) - Older/budget laptops */
+@media (max-width: 1279px) {
+  .erd-header {
+    height: 52px;
+  }
+  
+  .erd-header-content {
+    padding: 0 8px;
+    gap: 8px;
+  }
+  
+  .erd-search-section {
+    max-width: 350px;
+    min-width: 140px;
+  }
+  
+  .modern-search-container {
+    height: 36px;
+    padding: 5px 10px;
+    gap: 8px;
+  }
+  
+  .modern-search-input {
+    font-size: 12px;
+  }
+  
+  .search-icon-img {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .modern-dropdown-button {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+  
+  .show-all-button {
+    height: 30px;
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  
+  .filter-dropdown {
+    min-width: 240px;
+  }
+  
+  .filter-table-item {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+  
+  .erd-legend-section {
+    gap: 8px;
+    padding: 8px 0;
+  }
+  
+  .chip-item {
+    padding: 3px 6px 3px 10px;
+    font-size: 11px;
+  }
+  
+  .chip-text {
+    max-width: 120px;
+  }
+}
+
+/* Tablets (768px - 1023px) - Optional support */
+@media (max-width: 1023px) {
+  .erd-header {
+    height: 50px;
+  }
+  
+  .erd-header-content {
+    padding: 0 6px;
+    gap: 6px;
+  }
+  
+  .erd-search-section {
+    max-width: 300px;
+    min-width: 120px;
+  }
+  
+  .modern-search-container {
+    height: 34px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  
+  .modern-search-input {
+    font-size: 11px;
+  }
+  
+  .search-icon-img {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .show-all-button {
+    height: 28px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  
+  .filter-dropdown {
+    min-width: 200px;
+  }
+  
+  .erd-legend-section {
+    gap: 6px;
+  }
+}

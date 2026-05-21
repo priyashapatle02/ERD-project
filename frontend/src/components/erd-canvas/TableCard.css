@@ -1,0 +1,1460 @@
+.table-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  min-width: 200px;
+  max-width: 280px;
+  width: 240px; /* Reduced from 320px */
+  font-size: var(--font-size-sm);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: visible; /* Changed from hidden to allow lock icon to show outside */
+  position: relative;
+  z-index: 10; /* Tables above relationship lines */
+}
+
+/* Hide React Flow connection handles (ports) */
+.table-card .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: all !important; /* Keep clickable for connections */
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Ensure handles are still functional but invisible */
+.table-card .react-flow__handle-left,
+.table-card .react-flow__handle-right,
+.table-card .react-flow__handle-top,
+.table-card .react-flow__handle-bottom {
+  width: 8px;
+  height: 8px;
+  background: transparent !important;
+  border: none !important;
+  opacity: 0 !important;
+}
+
+.table-card-hover:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: none !important;
+}
+
+.table-card-selected {
+  border-color: var(--primary);
+  box-shadow:
+    0 0 0 2px var(--primary-bg),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 15; /* Selected tables on top */
+}
+
+/* Highlighted table when part of a relationship */
+.table-card-relationship-highlighted {
+  border-color: #3b82f6 !important;
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.2),
+    0 4px 16px rgba(59, 130, 246, 0.3) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important; /* Fully opaque background */
+  z-index: 20 !important; /* Highlighted tables on top of everything */
+}
+
+.table-card-relationship-highlighted .table-card-header {
+  background-color: rgba(
+    59,
+    130,
+    246,
+    0.15
+  ) !important; /* Slightly more opaque header */
+  border-bottom-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Highlighted table when most recently selected from search */
+.table-card-search-highlighted {
+  border-color: #10b981 !important; /* Green highlight for search selection */
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.2),
+    0 4px 16px rgba(16, 185, 129, 0.3) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important;
+  z-index: 40 !important; /* HIGHEST priority - search highlighted tables on top of everything */
+  animation: searchHighlightPulse 2s ease-in-out;
+}
+
+.table-card-search-highlighted .table-card-header {
+  background-color: rgba(16, 185, 129, 0.15) !important; /* Green tinted header */
+  border-bottom-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* N:M relationship highlighting - Purple color for junction table relationships */
+.table-card-nm-highlighted {
+  border-color: #9333ea !important; /* Purple */
+  box-shadow:
+    0 0 0 3px rgba(147, 51, 234, 0.2),
+    0 4px 16px rgba(147, 51, 234, 0.3) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important;
+  z-index: 35 !important; /* Higher than circular dependency to override */
+}
+
+.table-card-nm-highlighted .table-card-header {
+  background-color: rgba(147, 51, 234, 0.15) !important;
+  border-bottom-color: rgba(147, 51, 234, 0.3) !important;
+}
+
+/* Junction table - PERMANENT PURPLE (lighter than N:M highlight) */
+.table-card-junction {
+  border-color: #9333ea !important;
+  box-shadow:
+    0 0 0 2px rgba(147, 51, 234, 0.15),
+    0 2px 8px rgba(147, 51, 234, 0.2) !important;
+}
+
+.table-card-junction .table-card-header {
+  background-color: rgba(147, 51, 234, 0.08) !important;
+  border-bottom-color: rgba(147, 51, 234, 0.2) !important;
+}
+
+/* Pulse animation for search highlight */
+@keyframes searchHighlightPulse {
+  0% {
+    box-shadow:
+      0 0 0 3px rgba(16, 185, 129, 0.4),
+      0 4px 16px rgba(16, 185, 129, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(16, 185, 129, 0.2),
+      0 6px 20px rgba(16, 185, 129, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 3px rgba(16, 185, 129, 0.2),
+      0 4px 16px rgba(16, 185, 129, 0.3);
+  }
+}
+
+/* Parent table highlighting - Same style as search highlight but with teal color */
+.table-card-parent {
+  border-color: #14b8a6 !important; /* Teal border for parent tables */
+  box-shadow:
+    0 0 0 3px rgba(20, 184, 166, 0.2),
+    0 4px 16px rgba(20, 184, 166, 0.3) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important; /* Fully opaque background */
+  z-index: 18 !important; /* Parent tables above normal, below search highlight */
+}
+
+.table-card-parent .table-card-header {
+  background-color: rgba(20, 184, 166, 0.15) !important; /* Teal tinted header */
+  border-bottom-color: rgba(20, 184, 166, 0.3) !important;
+}
+
+/*Circular dependency highlighting - Red border and glow */
+.table-card-circular-dependency {
+  border-color: #ef4444 !important; /* Red border for circular dependencies */
+  box-shadow:
+    0 0 0 3px rgba(239, 68, 68, 0.2),
+    0 4px 16px rgba(239, 68, 68, 0.4) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important;
+  z-index: 30 !important; /* Circular dependency tables on top of everything */
+}
+
+.table-card-circular-dependency .table-card-header {
+  background-color: rgba(239, 68, 68, 0.15) !important; /* Red tinted header */
+  border-bottom-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Basic table handles for user-created relationships */
+.table-handle {
+  background-color: transparent;
+  border: none;
+  opacity: 0; /* Hidden by default */
+  transition: all 0.2s ease;
+  z-index: 15;
+  cursor: crosshair;
+  pointer-events: all;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Show handles when connecting */
+.react-flow__node-connecting .table-handle {
+  opacity: 1 !important;
+  background-color: var(--success) !important;
+  border: 2px solid white !important;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--success-bg);
+}
+
+/* Column-level handles - MySQL Workbench Professional Style */
+.column-handle {
+  background-color: transparent;
+  border: none;
+  opacity: 0; /* Hidden by default */
+  transition: all 0.2s ease;
+  z-index: 15;
+  cursor: crosshair;
+  pointer-events: all;
+}
+
+.column-handle-left,
+.column-handle-right {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.column-handle-top,
+.column-handle-bottom {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.column-handle-target {
+  background-color: transparent;
+  border: none;
+  opacity: 0;
+}
+
+/* Show handles when connecting */
+.react-flow__node-connecting .column-handle {
+  opacity: 1 !important;
+  background-color: var(--success) !important;
+  border: 2px solid white !important;
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--success-bg);
+}
+
+/* Show handles on hover for debugging */
+.table-card:hover .column-handle {
+  opacity: 0.3;
+  background-color: var(--primary);
+  border: 1px solid white;
+}
+
+/* Different colors for different handle types for debugging */
+.column-handle[id*=".left"] {
+  background-color: #ef4444 !important; /* Red for left */
+}
+
+.column-handle[id*=".right"] {
+  background-color: #10b981 !important; /* Green for right */
+}
+
+.column-handle[id*=".top"] {
+  background-color: #3b82f6 !important; /* Blue for top */
+}
+
+.column-handle[id*=".bottom"] {
+  background-color: #f59e0b !important; /* Orange for bottom */
+}
+
+/* Connection line animation */
+.react-flow__connection-line {
+  stroke: var(--primary) !important;
+  stroke-width: 2px !important;
+  stroke-dasharray: 6, 3 !important;
+  animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+/* Resizer styles */
+.table-resizer-line {
+  border-color: var(--primary);
+  border-width: 2px;
+}
+
+.table-resizer-handle {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary);
+  border: 1px solid white;
+  border-radius: 2px;
+}
+
+.table-resizer-handle:hover {
+  background-color: var(--primary-hover);
+}
+
+.table-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 12px 16px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  min-height: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.table-card-actions {
+  display: none; /* Actions removed - no longer needed */
+}
+
+.table-card-icon {
+  color: var(--primary);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.table-card-title {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+  min-width: 0;
+}
+
+.table-card-count {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  background-color: var(--bg-secondary);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  margin-left: auto; /* Push to far right corner */
+}
+
+.table-card-body {
+  padding: var(--spacing-xs);
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.table-card-empty {
+  padding: var(--spacing-md);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.table-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+  gap: var(--spacing-xs);
+  min-height: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.table-card-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.table-card-row-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.table-card-row-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+  justify-content: flex-end;
+}
+
+.table-card-row-actions {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  margin-left: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.table-card-row:hover .table-card-row-actions {
+  opacity: 1;
+}
+
+.column-icon {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.pk-icon {
+  color: var(--pk-color);
+}
+
+.fk-icon {
+  color: var(--fk-color);
+}
+
+.column-name {
+  font-family: var(--font-family);  /* Use main font instead of mono */
+  font-weight: 400;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+  flex: 1;
+  min-width: 0;
+}
+
+.column-name:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Disable hover background on highlighted rows to keep text visible */
+.table-card-row-highlighted .column-name:hover,
+.table-card-row-pk-highlighted .column-name:hover,
+.table-card-row-fk-highlighted .column-name:hover,
+.table-card-row-click-pk-highlighted .column-name:hover,
+.table-card-row-click-fk-highlighted .column-name:hover,
+.table-card-row-search-highlighted .column-name:hover {
+  background-color: transparent !important;
+}
+
+.column-type {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+.table-card-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.table-card-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 150px;
+  z-index: var(--z-dropdown);
+  margin-top: var(--spacing-xs);
+}
+
+.table-card-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.table-card-dropdown button:hover {
+  background-color: var(--bg-hover);
+}
+
+.table-card-dropdown button:first-child {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.table-card-dropdown button:last-child {
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+/* ... existing styles ... */
+
+.table-card-actions {
+  display: none;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-left: auto;
+}
+
+.table-card-header:hover .table-card-actions {
+  display: flex;
+}
+
+.column-badges {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.column-constraints {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.constraint-badge {
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+  font-size: 9px;
+  padding: 1px 3px;
+}
+
+.constraint-badge:hover {
+  opacity: 0.8;
+}
+
+.constraint-badge-clickable {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.constraint-badge-clickable:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+.constraint-badge-readonly {
+  cursor: default;
+  opacity: 0.9;
+  font-size: 9px;
+  padding: 1px 3px;
+}
+
+.constraint-active {
+  opacity: 1;
+}
+
+.constraint-inactive {
+  opacity: 0.3;
+}
+
+.constraint-disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.constraint-disabled:hover {
+  opacity: 0.2;
+}
+
+.badge-clickable {
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity var(--transition-fast);
+}
+
+.badge-clickable:hover {
+  opacity: 0.7;
+}
+
+.badge-clickable.badge-active {
+  opacity: 1;
+}
+
+.column-type {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.column-type:hover {
+  background-color: var(--bg-hover);
+}
+
+.column-type-select {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  padding: 2px 4px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.add-column-row {
+  background-color: var(--primary-bg);
+  border: 1px dashed var(--primary);
+}
+
+.add-column-input {
+  width: 100%;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.add-column-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.add-column-select {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  min-width: 100px;
+}
+
+.add-column-select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.add-column-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+/* Inline editing styles - FIXED VERSION */
+.table-name-input {
+  background: transparent;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  /* Fixed width to prevent expansion - all set to same value */
+  width: 140px !important;
+  max-width: 140px !important;
+  min-width: 140px !important;
+  flex: 0 0 1px !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-name-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-bg);
+}
+
+.table-card-title {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.table-card-title:hover {
+  background-color: var(--bg-hover);
+}
+
+.column-name {
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.column-name:hover {
+  background-color: var(--bg-hover);
+}
+
+.column-name-input {
+  background: transparent;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  font-family: var(--font-family);  /* Use main font instead of mono */
+  font-weight: 400;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  outline: none;
+  /* Fixed width to prevent expansion */
+  width: 100px !important;
+  max-width: 100px !important;
+  min-width: 100px !important;
+  flex: 0 0 100px !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.column-name-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-bg);
+}
+
+.column-type-select {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  padding: 1px 2px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: border-color var(--transition-fast);
+  min-width: 45px;
+  max-width: 60px;
+  font-size: 8px;
+}
+
+.column-type-select:hover {
+  border-color: var(--primary);
+}
+
+.column-type-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-bg);
+}
+/* Enhanced relationship highlighting - Simplified for debugging */
+.table-card-row-highlighted {
+  background: #3b82f6 !important;
+  color: white !important;
+  border: 3px solid #1d4ed8 !important;
+  border-radius: 6px !important;
+  transform: scale(1.05) !important;
+  z-index: 100 !important;
+  position: relative !important;
+  margin: 2px !important;
+  animation: highlight-flash 0.5s ease-in-out;
+}
+
+/* Hover-based Primary Key highlighting - Green with subtle styling */
+.table-card-row-pk-highlighted {
+  background: rgba(51, 173, 129, 0.16) !important; /* Very subtle green tint */
+  box-shadow: none !important;
+  border: none !important;
+  border-left: 5px solid #10b981 !important; /* Green left border accent */
+  transform: none !important;
+  margin: 1.5px 0 !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: 0 4px 4px 0 !important; /* Rounded on right only */
+  position: relative !important;
+}
+
+/* Hover-based Foreign Key highlighting - Blue with subtle styling */  
+.table-card-row-fk-highlighted {
+  background: rgba(79, 154, 245, 0.171) !important; /* Very subtle blue tint */
+  box-shadow: none !important;
+  border: none !important;
+  border-left: 5px solid #3b82f6 !important; /* Blue left border accent */
+  transform: none !important;
+  margin: 1px 0 !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: 0 4px 4px 0 !important; /* Rounded on right only */
+  position: relative !important;
+}
+
+/* Click-based Primary Key highlighting - Blue (swapped for click) */
+.table-card-row-click-pk-highlighted {
+  background:rgba(79, 154, 245, 0.171) !important; /* Very subtle blue tint */
+  box-shadow: none !important;
+  border: none !important;
+  border-left:  5px solid #3b82f6  !important; /* Blue left border accent */
+  transform: none !important;
+  margin: 1px 0 !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: 0 4px 4px 0 !important; /* Rounded on right only */
+  position: relative !important;
+}
+
+/* Click-based Foreign Key highlighting - Green (swapped for click) */  
+.table-card-row-click-fk-highlighted {
+  background: rgba(51, 173, 129, 0.16) !important; /* Very subtle green tint */
+  box-shadow: none !important;
+  border: none !important;
+  border-left:5px solid #10b981 !important; /* Green left border accent */
+  transform: none !important;
+  margin: 1px 0 !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  border-radius: 0 4px 4px 0 !important; /* Rounded on right only */
+  position: relative !important;
+}
+
+/* Search highlighting - Warm peachy/tan color (matching image 2) */
+.table-card-row-search-highlighted {
+ background: #fcc95a41 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  border-left: 6px solid #e79213 !important; /* Yellow/orange left border accent */
+  border-radius: 0 4px 4px 0 !important; /* Rounded on right only */
+  transform: none !important;
+  z-index: 100 !important;
+  position: relative !important;
+  margin: 1px 0 !important;
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  box-shadow: 0 1px 4px rgba(245, 158, 11, 0.15) !important;
+  animation: highlight-flash 0.5s ease-in-out;
+  outline: none !important;
+}
+
+/* Self-join highlighting - Professional subtle style with thick left bar */
+.table-card-row-self-join-highlighted {
+  background: rgba(59, 130, 246, 0.08) !important; /* Very subtle blue tint */
+  border-left: 4px solid #3b82f6 !important; /* Thick left border accent */
+  border-radius: 0 !important; /* No rounded corners for cleaner look */
+  position: relative !important;
+  transition: all 0.2s ease !important;
+  margin: 1px 0 !important; /* Add gap between self-join highlighted rows */
+  padding: var(--spacing-xs) var(--spacing-sm) !important;
+  padding-left: 8px !important; /* Extra padding from the thick border */
+}
+
+/* Remove the gradient pseudo-element for cleaner look */
+.table-card-row-self-join-highlighted::before {
+  display: none;
+}
+
+/* Subtle hover effect */
+.table-card-row-self-join-highlighted:hover {
+  background: rgba(59, 130, 246, 0.12) !important;
+  transform: none !important; /* Remove horizontal shift for stability */
+}
+
+@keyframes highlight-flash {
+  0% {
+    background: #fbbf24 !important;
+  }
+  100% {
+    background: #3b82f6 !important;
+  }
+}
+
+/* Make highlighted text visible */
+.table-card-row-highlighted .column-name {
+  color: white !important;
+  font-weight: 800 !important;
+}
+
+/* Hover and click PK/FK highlighting keeps normal text color */
+.table-card-row-pk-highlighted .column-name,
+.table-card-row-fk-highlighted .column-name,
+.table-card-row-click-pk-highlighted .column-name,
+.table-card-row-click-fk-highlighted .column-name {
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.table-card-row-self-join-highlighted .column-name {
+  color: var(--text-primary) !important; /* Keep original text color */
+  font-weight: 600 !important; /* Slightly bolder */
+}
+
+/* Search highlighted rows keep normal text color */
+.table-card-row-search-highlighted .column-name {
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.table-card-row-highlighted .constraint-badge {
+  background-color: white !important;
+  color: #1f2937 !important;
+  font-weight: 800 !important;
+}
+
+/* Hover and click PK/FK highlighting keeps normal badge styling */
+.table-card-row-pk-highlighted .constraint-badge,
+.table-card-row-fk-highlighted .constraint-badge,
+.table-card-row-click-pk-highlighted .constraint-badge,
+.table-card-row-click-fk-highlighted .constraint-badge {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+/* Search highlighted badges keep normal styling */
+.table-card-row-search-highlighted .constraint-badge {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.table-card-row-self-join-highlighted .constraint-badge {
+  background-color: rgba(59, 130, 246, 0.1) !important; /* Subtle blue tint */
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.table-card-row-highlighted .column-icon {
+  color: white !important;
+}
+
+/* Hover and click PK/FK highlighting keeps normal icon color */
+.table-card-row-pk-highlighted .column-icon,
+.table-card-row-fk-highlighted .column-icon,
+.table-card-row-click-pk-highlighted .column-icon,
+.table-card-row-click-fk-highlighted .column-icon {
+  color: var(--primary) !important;
+}
+
+/* Search highlighted icons keep normal color */
+.table-card-row-search-highlighted .column-icon {
+  color: var(--primary) !important;
+}
+
+.table-card-row-self-join-highlighted .column-icon {
+  color: #3b82f6 !important; /* Blue accent for icons */
+}
+
+.table-card-row-self-join-highlighted .column-type-display {
+  color: var(--text-secondary) !important; /* Keep original secondary color */
+  font-weight: 500 !important;
+}
+
+/* Hover and click PK/FK highlighting keeps normal type display color */
+.table-card-row-pk-highlighted .column-type-display,
+.table-card-row-fk-highlighted .column-type-display,
+.table-card-row-click-pk-highlighted .column-type-display,
+.table-card-row-click-fk-highlighted .column-type-display {
+  color: var(--text-secondary) !important;
+  font-weight: 400 !important;
+}
+
+/* Search highlighted type display keeps normal color */
+.table-card-row-search-highlighted .column-type-display {
+  color: var(--text-secondary) !important;
+  font-weight: 400 !important;
+}
+
+.relationship-edge-label {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.relationship-edge-label:hover {
+  background-color: var(--bg-hover);
+}
+
+.add-constraint-hint {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  opacity: 0.5;
+  cursor: pointer;
+  padding: 1px 3px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.add-constraint-hint:hover {
+  opacity: 0.8;
+  background-color: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+/* Edit mode styles */
+.edit-mode-active {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+.table-card-title.editable:hover,
+.column-name.editable:hover {
+  background-color: var(--bg-hover);
+  cursor: pointer;
+}
+
+.column-type-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--bg-secondary);
+}
+
+/* Relationship creation mode styles */
+.table-card-relationship-creation {
+  transition: all 0.2s ease;
+  cursor: pointer !important;
+}
+
+.table-card-relationship-creation:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+  border-color: var(--primary-color);
+}
+
+.table-card-relationship-selected {
+  border: 2px solid var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.relationship-selection-indicator {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.selection-number {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.selection-label {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+/* Smart distributed handles for optimal connection points */
+.smart-handle {
+  background: transparent !important;
+  border: none !important;
+  width: 4px !important;
+  height: 4px !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important; /* Completely invisible */
+}
+/* Context Menu Styles */
+.context-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: transparent;
+}
+
+.context-menu {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 150px;
+  padding: 4px 0;
+  z-index: 10000;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.context-menu-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.context-menu-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-secondary);
+}
+
+.context-menu-item:hover .context-menu-icon {
+  color: var(--text-primary);
+}
+/* Data type display formatting for ERD tables - Simple and clean */
+.table-card-row-right .column-type-display {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  cursor: help;
+  margin-left: 0.4rem;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.table-card-row-right .column-type-display:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+/* ELK Table Card data type styling */
+.table-card-row-left .column-type {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  cursor: help;
+  margin-left: 0.4rem;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.table-card-row-left .column-type:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+/* Clean layout for column names and types in ERD tables */
+.table-card-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 0; /* Allow text truncation */
+}
+
+.table-card-row-left .column-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+
+/* Ensure data types don't get cut off */
+.table-card-row-left .column-type-display,
+.table-card-row-left .column-type {
+  flex-shrink: 0;
+}
+/* Professional database tool typography */
+.table-card {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+}
+
+.table-card-title {
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: var(--font-size-md);
+}
+
+.table-card-row-left .column-name {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+}
+
+/* Keep monospace only for data types */
+.table-card-row-left .column-type-display,
+.table-card-row-left .column-type {
+  font-family: var(--font-mono);
+}
+
+/* MySQL Workbench Style Resize Handles */
+.table-resize-handle {
+  position: absolute;
+  background: white;
+  border: 1px solid var(--border-color);
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.table-resize-handle:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.2);
+}
+
+/* Corner handles - 8x8px squares */
+.resize-handle-nw {
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  cursor: nw-resize;
+}
+
+.resize-handle-ne {
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  cursor: ne-resize;
+}
+
+.resize-handle-sw {
+  bottom: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  cursor: sw-resize;
+}
+
+.resize-handle-se {
+  bottom: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  cursor: se-resize;
+}
+
+/* Side handles - 8x8px squares positioned at midpoints */
+.resize-handle-n {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  cursor: n-resize;
+}
+
+.resize-handle-s {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  cursor: s-resize;
+}
+
+.resize-handle-e {
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  cursor: e-resize;
+}
+
+.resize-handle-w {
+  top: 50%;
+  left: -4px;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  cursor: w-resize;
+}
+
+/* Show handles only on hover or when selected */
+.table-card .table-resize-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.table-card:hover .table-resize-handle,
+.table-card-selected .table-resize-handle {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Hide connection handles - relationships are created via modals, not drag-and-drop */
+.table-card .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Relationship creation mode styles */
+.table-card-relationship-creation {
+  cursor: pointer;
+  border-color: rgba(147, 51, 234, 0.3);
+  transition: all 0.2s ease;
+}
+
+.table-card-relationship-creation:hover {
+  border-color: rgba(147, 51, 234, 0.6);
+  box-shadow: 0 0 0 2px rgba(147, 51, 234, 0.1), 0 4px 12px rgba(147, 51, 234, 0.2);
+  transform: none !important;
+}
+
+.table-card-relationship-selected {
+  border-color: #9333ea !important;
+  box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.2), 0 4px 16px rgba(147, 51, 234, 0.3) !important;
+  transform: translateY(-2px) !important;
+  background-color: var(--bg-primary) !important;
+  z-index: 30 !important;
+}
+
+.table-card-relationship-selected .table-card-header {
+  background-color: rgba(147, 51, 234, 0.15) !important;
+  border-bottom-color: rgba(147, 51, 234, 0.3) !important;
+}
+
+/* Relationship selection badge (1 or N indicator) */
+.relationship-selection-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background-color: #9333ea;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+  margin-left: auto;
+  box-shadow: 0 2px 4px rgba(147, 51, 234, 0.3);
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN FOR TABLE CARDS
+   ======================================== */
+
+/* Medium Laptops (1366px - 1599px) */
+@media (max-width: 1599px) {
+  .table-card {
+    width: 220px;
+    max-width: 260px;
+    min-width: 180px;
+  }
+  
+  .table-card-header {
+    padding: 10px 12px;
+  }
+  
+  .table-name {
+    font-size: 13px;
+  }
+  
+  .column-item {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Small Laptops (1280px - 1365px) */
+@media (max-width: 1365px) {
+  .table-card {
+    width: 200px;
+    max-width: 240px;
+    min-width: 160px;
+  }
+  
+  .table-card-header {
+    padding: 8px 10px;
+  }
+  
+  .table-name {
+    font-size: 12px;
+  }
+  
+  .column-item {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  
+  .column-name {
+    font-size: 11px;
+  }
+  
+  .column-type {
+    font-size: 10px;
+  }
+}
+
+/* Very Small Laptops (1024px - 1279px) */
+@media (max-width: 1279px) {
+  .table-card {
+    width: 180px;
+    max-width: 220px;
+    min-width: 140px;
+  }
+  
+  .table-card-header {
+    padding: 7px 8px;
+  }
+  
+  .table-name {
+    font-size: 11px;
+  }
+  
+  .column-item {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  
+  .column-name {
+    font-size: 10px;
+  }
+  
+  .column-type {
+    font-size: 9px;
+  }
+  
+  .badge {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+}
+
+/* Tablets (768px - 1023px) */
+@media (max-width: 1023px) {
+  .table-card {
+    width: 160px;
+    max-width: 200px;
+    min-width: 120px;
+  }
+  
+  .table-card-header {
+    padding: 6px 7px;
+  }
+  
+  .table-name {
+    font-size: 10px;
+  }
+  
+  .column-item {
+    padding: 3px 5px;
+    font-size: 9px;
+  }
+  
+  .column-name {
+    font-size: 9px;
+  }
+  
+  .column-type {
+    font-size: 8px;
+  }
+}

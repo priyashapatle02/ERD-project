@@ -1,0 +1,1646 @@
+.edit-table-modal {
+  width: 90vw;
+  max-width: 1200px;
+  height: 85vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-table-modal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 500;  /* Lighter for cleaner look */
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.table-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.table-name-input {
+  font-size: 1.0rem;
+  font-weight: 500;  /* Lighter for cleaner look */
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  /* Fixed sizing to match content */
+  width: auto;
+  min-width: 120px;
+  max-width: 300px;
+}
+
+.schema-name {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.modal-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modal-tabs .tab {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.modal-tabs .tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.modal-tabs .tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background: var(--bg-primary);
+}
+
+.modal-body {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.columns-tab,
+.foreign-keys-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.tab-header {
+  /* display: flex; */
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.tab-header h3 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fk-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn-delete-mode {
+  padding: 0.5rem 1rem;
+  background: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-delete-mode:hover {
+  background: var(--danger-hover);
+}
+
+.btn-delete-mode:disabled {
+  background: var(--bg-tertiary);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-delete-selected {
+  padding: 0.5rem 1rem;
+  background: var(--danger-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+  font-weight: 600;
+}
+
+.btn-delete-selected:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.btn-delete-selected:disabled {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-add {
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.btn-add:hover {
+  background: var(--primary-hover);
+}
+
+/* Table Styles */
+.columns-table,
+.fk-table {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* FK table needs horizontal scroll for many columns */
+.fk-table {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Prevent FK table from wrapping - force horizontal scroll instead */
+.fk-table .edit-fk-header,
+.fk-table .edit-fk-row {
+  min-width: 1100px; /* Minimum width to prevent wrapping */
+}
+
+/* Edit Table Modal Specific Styles */
+.edit-table-header,
+.edit-fk-header {
+  display: grid;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.columns-table .edit-table-header {
+  grid-template-columns: 2fr 2fr 60px 60px 60px 60px 2fr 120px;
+}
+
+.fk-table .edit-fk-header {
+  grid-template-columns: 1.5fr 1.2fr 1.2fr 1.2fr 100px 120px 100px 100px 100px;
+}
+
+/* When in delete mode, add checkbox column */
+.fk-table .edit-fk-header:has(.edit-fk-checkbox) {
+  grid-template-columns: 40px 1.5fr 1.2fr 1.2fr 1.2fr 100px 120px 100px 100px;
+}
+
+.fk-table .edit-fk-row:has(.edit-fk-checkbox) {
+  grid-template-columns: 40px 1.5fr 1.2fr 1.2fr 1.2fr 100px 120px 100px 100px;
+}
+
+.edit-fk-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.edit-fk-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--danger-color);
+}
+
+.edit-fk-checkbox input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.edit-table-header > div,
+.edit-fk-header > div,
+.edit-table-row > div,
+.edit-fk-row > div {
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+.edit-table-header > div:last-child,
+.edit-fk-header > div:last-child,
+.edit-table-row > div:last-child,
+.edit-fk-row > div:last-child {
+  border-right: none;
+}
+
+.edit-table-row,
+.edit-fk-row {
+  display: grid;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.2s ease;
+}
+
+.columns-table .edit-table-row {
+  grid-template-columns: 2fr 2fr 60px 60px 60px 60px 2fr 120px;
+}
+
+.fk-table .edit-fk-row {
+  grid-template-columns: 1.5fr 1.2fr 1.2fr 1.2fr 100px 120px 100px 100px 100px;
+}
+
+.edit-table-row:hover,
+.edit-fk-row:hover {
+  background: var(--bg-hover);
+}
+
+.edit-table-row input[type="text"],
+.edit-table-row select,
+.edit-fk-row input[type="text"],
+.edit-fk-row select {
+  width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+/* Specific sizing for column name inputs */
+.edit-col-name input[type="text"] {
+  width: 100% !important;
+  max-width: 150px !important;
+  min-width: 80px !important;
+}
+
+/* Specific sizing for column type selects */
+.edit-col-type select {
+  width: 100% !important;
+  max-width: 120px !important;
+  min-width: 80px !important;
+}
+
+.edit-table-row input[type="text"]:disabled,
+.edit-table-row select:disabled,
+.edit-fk-row input[type="text"]:disabled,
+.edit-fk-row select:disabled {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.edit-table-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.edit-table-row input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Action Buttons - Clean icon style */
+.edit-col-actions,
+.edit-fk-actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.25rem;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-save,
+.btn-cancel {
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-edit {
+  color: var(--text-secondary);
+}
+
+.btn-edit:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  color: var(--text-secondary);
+}
+
+.btn-delete:hover {
+  background: var(--bg-hover);
+  color: var(--danger-color);
+  transform: scale(1.05);
+}
+
+.btn-edit:disabled,
+.btn-delete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  color: var(--text-tertiary);
+}
+
+.btn-edit:disabled:hover,
+.btn-delete:disabled:hover {
+  background: transparent;
+  transform: none;
+}
+
+.btn-save {
+  background: var(--success-color);
+  color: white;
+}
+
+.btn-save:hover {
+  background: var(--success-hover);
+  transform: scale(1.05);
+}
+
+.btn-cancel {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-cancel:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-secondary);
+}
+
+/* SVG icon sizing */
+.btn-edit svg,
+.btn-delete svg,
+.btn-edit-small svg {
+  width: 16px;
+  height: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.modal-footer .btn-cancel {
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.modal-footer .btn-cancel:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.modal-footer .btn-save {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.modal-footer .btn-save:hover {
+  background: var(--primary-hover);
+}
+
+.modal-footer .btn-save:disabled,
+.modal-footer .btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .edit-table-modal {
+    width: 92vw;
+    height: 82vh;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 1.8fr 1.8fr 55px 55px 55px 55px 1.8fr 110px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+}
+
+@media (max-width: 1024px) {
+  .edit-table-modal {
+    width: 95vw;
+    height: 85vh;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 1.5fr 1.5fr 50px 50px 50px 50px 1.5fr 100px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+}
+
+@media (max-width: 900px) {
+  .edit-table-modal {
+    width: 96vw;
+    height: 87vh;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 1.3fr 1.3fr 45px 45px 45px 45px 1.3fr 90px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+  
+  .edit-table-header > div,
+  .edit-fk-header > div,
+  .edit-table-row > div,
+  .edit-fk-row > div {
+    padding: 0.6rem 0.4rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-table-modal {
+    width: 98vw;
+    height: 90vh;
+  }
+  
+  /* HEADER ALIGNMENT FIX */
+  .edit-table-header > div,
+  .edit-fk-header > div {
+    display: block;
+    padding-left: 0.75rem;
+  }
+
+  /* Center checkbox columns */
+  .edit-col-pk,
+  .edit-col-nn,
+  .edit-col-uq,
+  .edit-col-ai {
+    text-align: center;
+  }
+
+  .edit-table-header > div,
+  .edit-fk-header > div,
+  .edit-table-row > div,
+  .edit-fk-row > div {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 1fr 1fr 40px 40px 40px 40px 1fr 80px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+}
+
+@media (max-width: 600px) {
+  .edit-table-modal {
+    width: 99vw;
+    height: 92vh;
+  }
+  
+  .edit-table-header > div,
+  .edit-fk-header > div,
+  .edit-table-row > div,
+  .edit-fk-row > div {
+    padding: 0.4rem 0.2rem;
+    font-size: 0.75rem;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 0.8fr 0.8fr 35px 35px 35px 35px 0.8fr 70px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+  
+  .btn-edit,
+  .btn-delete,
+  .btn-save,
+  .btn-cancel {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0.3rem;
+  }
+  
+  .btn-edit svg,
+  .btn-delete svg,
+  .btn-edit-small svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-table-modal {
+    width: 100vw;
+    height: 95vh;
+    border-radius: 0;
+  }
+  
+  .edit-table-header > div,
+  .edit-fk-header > div,
+  .edit-table-row > div,
+  .edit-fk-row > div {
+    padding: 0.3rem 0.15rem;
+    font-size: 0.7rem;
+  }
+  
+  .columns-table .edit-table-header,
+  .columns-table .edit-table-row {
+    grid-template-columns: 0.7fr 0.7fr 30px 30px 30px 30px 0.7fr 60px;
+  }
+  
+  /* FK table: Keep fixed layout, force horizontal scroll */
+  /* Don't change grid-template-columns for FK table */
+  
+  .btn-edit,
+  .btn-delete,
+  .btn-save,
+  .btn-cancel {
+    min-width: 20px;
+    min-height: 20px;
+    padding: 0.2rem;
+  }
+  
+  .btn-edit svg,
+  .btn-delete svg,
+  .btn-edit-small svg {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .read-only-indicator {
+    font-size: 10px;
+    padding: 0.3rem;
+  }
+}
+/* Edit mode highlighting */
+.edit-table-row.editing,
+.edit-fk-row.editing {
+  background-color: rgba(var(--primary-color), 0.1);
+  border-left: 3px solid var(--primary-color);
+}
+
+.edit-table-row.editing input,
+.edit-table-row.editing select,
+.edit-fk-row.editing input,
+.edit-fk-row.editing select {
+  border-color: var(--primary-color);
+  background-color: var(--bg-primary);
+}
+
+/* Visual feedback for disabled vs enabled states */
+.edit-table-row input[type="text"]:disabled,
+.edit-table-row select:disabled,
+.edit-fk-row input[type="text"]:disabled,
+.edit-fk-row select:disabled {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.edit-table-row input[type="text"]:not(:disabled),
+.edit-table-row select:not(:disabled),
+.edit-fk-row input[type="text"]:not(:disabled),
+.edit-fk-row select:not(:disabled) {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.edit-table-row input[type="text"]:not(:disabled):focus,
+.edit-table-row select:not(:disabled):focus,
+.edit-fk-row input[type="text"]:not(:disabled):focus,
+.edit-fk-row select:not(:disabled):focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--primary-color), 0.2);
+}
+/* Checkbox styling for better visibility */
+.edit-table-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.edit-table-row input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.edit-table-row input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* Ensure checkboxes are properly aligned */
+.edit-col-pk, .edit-col-nn, .edit-col-uq, .edit-col-ai {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Visual feedback for PK columns */
+.edit-table-row input[type="checkbox"]:checked + .pk-indicator {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Constraints Tab Styles */
+.constraints-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.constraints-tab .tab-description {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem 0;
+  font-style: italic;
+}
+
+.constraints-table {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  min-height: 0;
+}
+
+.edit-constraint-header {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.2fr 50px 50px 50px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-primary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.edit-constraint-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.2fr 50px 50px 50px;
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.2s ease;
+}
+
+.edit-constraint-row:hover {
+  background: var(--bg-hover);
+}
+
+.edit-constraint-header > div,
+.edit-constraint-row > div {
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+}
+
+.edit-constraint-header > div:last-child,
+.edit-constraint-row > div:last-child {
+  border-right: none;
+}
+
+.edit-constraint-pk,
+.edit-constraint-nn,
+.edit-constraint-uq {
+  justify-content: center;
+}
+
+.edit-constraint-name,
+.edit-constraint-type,
+.edit-constraint-default {
+  justify-content: flex-start;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.column-name-readonly {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Real DB badge - indicates column from real database */
+.real-db-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--bg-primary);
+  background: var(--primary-color);
+  border-radius: 3px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.edit-constraint-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.edit-constraint-actions {
+  justify-content: center;
+}
+
+/* Data type editor */
+.data-type-editor {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+}
+
+.data-type-select {
+  flex: 1;
+  min-width: 100px;
+  padding: 4px 6px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-family);
+}
+
+.type-length-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  font-family: var(--font-family);
+}
+
+/* Default value editor */
+.default-value-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.default-value-input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+}
+
+.common-defaults-select {
+  width: 100%;
+  padding: 2px 4px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 10px;
+  opacity: 0.8;
+  font-family: var(--font-family);
+}
+
+.default-value-readonly {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Action buttons - Clean icon style */
+.btn-edit-small,
+.btn-save-small,
+.btn-cancel-small {
+  padding: 0.4rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-edit-small {
+  color: var(--text-secondary);
+}
+
+.btn-edit-small:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+.btn-save-small {
+  background: var(--success-color);
+  color: white;
+}
+
+.btn-save-small:hover {
+  background: var(--success-hover);
+  transform: scale(1.05);
+}
+
+.btn-cancel-small {
+  background: var(--danger-color);
+  color: white;
+}
+
+.btn-cancel-small:hover {
+  background: var(--danger-hover);
+  transform: scale(1.05);
+}
+
+.column-name-readonly,
+.column-type-readonly {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.column-name-readonly {
+  font-weight: 600;
+}
+
+.column-type-readonly {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Table name display styling */
+.table-name-display {
+  font-size: 1.0rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+/* Responsive design for constraints tab */
+@media (max-width: 768px) {
+  .edit-constraint-header,
+  .edit-constraint-row {
+    grid-template-columns: 1fr 1.2fr 1fr 40px 40px 40px;
+  }
+  
+  .edit-constraint-header > div,
+  .edit-constraint-row > div {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.8rem;
+  }
+  
+  .data-type-select {
+    min-width: 80px;
+    font-size: 10px;
+  }
+  
+  .type-length-input {
+    width: 40px;
+    font-size: 10px;
+  }
+  
+  .default-value-input {
+    font-size: 10px;
+  }
+  
+  .btn-edit-small,
+  .btn-save-small,
+  .btn-cancel-small {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+}
+/* Enhanced data type display for constraint editing - Simple style */
+.column-name-readonly {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.column-type-readonly {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  cursor: default;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  padding: 0.25rem 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.column-type-readonly:hover {
+  opacity: 1;
+  color: var(--text-primary);
+}
+/* Professional database tool typography for modals */
+.edit-table-modal {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+}
+
+.table-name-display {
+  font-family: var(--font-family);
+  font-weight: 500;
+}
+
+.column-name-readonly {
+  font-family: var(--font-family);
+  font-weight: 400;
+}
+
+/* Keep monospace only for data types */
+.column-type-readonly {
+  font-family: var(--font-mono);
+}
+
+.modal-tabs .tab {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: var(--font-size-base);
+}
+
+.tab-header h3 {
+  font-family: var(--font-family);
+  font-weight: 500;
+}
+/* Consistent font for all form elements */
+.edit-table-row input[type="text"],
+.edit-table-row select,
+.edit-fk-row input[type="text"],
+.edit-fk-row select {
+  font-family: var(--font-family);
+  font-weight: 400;
+}
+
+.form-input,
+.form-select {
+  font-family: var(--font-family);
+  font-weight: 400;
+}
+/* Read-only FK styling */
+.edit-fk-row.read-only {
+  background-color: var(--bg-secondary);
+  opacity: 0.8;
+}
+
+.edit-fk-row.read-only input,
+.edit-fk-row.read-only select {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  border-color: var(--border-color);
+}
+
+.read-only-indicator {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+/* Cardinality and Type column styles */
+.edit-fk-cardinality select {
+  font-size: 0.85rem;
+  padding: 0.4rem;
+  width: 100%;
+}
+
+.fk-cardinality-display {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.4rem;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FK Column Name styles with ellipsis */
+.fk-column-name-input,
+.fk-column-name-display {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fk-column-name-display {
+  display: block;
+  padding: 0.4rem;
+}
+
+.fk-column-select,
+.fk-select-with-ellipsis {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fk-column-select option,
+.fk-select-with-ellipsis option {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ensure all FK row content has ellipsis */
+.edit-fk-row > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.edit-fk-row select,
+.edit-fk-row input[type="text"],
+.edit-fk-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.fk-type-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  text-align: center;
+  display: inline-block;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.fk-type-badge.identifying {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #60a5fa;
+}
+
+.fk-type-badge.non-identifying {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .fk-type-badge.identifying {
+  background: #1e3a8a;
+  color: #dbeafe;
+  border-color: #1e40af;
+}
+
+[data-theme="dark"] .fk-type-badge.non-identifying {
+  background: #374151;
+  color: #d1d5db;
+  border-color: #4b5563;
+}
+
+/* Pending changes indicator */
+.pending-changes-indicator {
+  font-size: 12px;
+  color: var(--warning-color);
+  font-weight: 400;
+  margin-left: 8px;
+  padding: 2px 6px;
+  background-color: var(--warning-bg);
+  border-radius: 3px;
+  border: 1px solid var(--warning-color);
+}
+
+/* Columns Tab Styles */
+.columns-tab {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.columns-table {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.columns-header {
+  display: grid;
+  grid-template-columns: 200px 150px 200px 120px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.columns-rows-container {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Custom scrollbar for columns table */
+.columns-rows-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.columns-rows-container::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.columns-rows-container::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.columns-rows-container::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.columns-row {
+  display: grid;
+  grid-template-columns: 200px 150px 200px 120px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.columns-row:hover {
+  background: var(--bg-hover);
+}
+
+.columns-row:last-child {
+  border-bottom: none;
+}
+
+.col-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0; /* Important for ellipsis to work in grid */
+}
+
+.column-name-text {
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.col-datatype {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.datatype-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.col-constraints {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.col-default {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.col-notes {
+  min-width: 0;
+}
+
+.constraint-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.constraint-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.constraint-badge.pk {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.constraint-badge.fk {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #60a5fa;
+}
+
+.constraint-badge.uq {
+  background: #e0e7ff;
+  color: #4338ca;
+  border: 1px solid #818cf8;
+}
+
+.constraint-badge.nn {
+  background: #fce7f3;
+  color: #9f1239;
+  border: 1px solid #f472b6;
+}
+
+.constraint-badge.ai {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #34d399;
+}
+
+.default-value {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.notes-input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 13px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease;
+}
+
+.notes-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.notes-input::placeholder {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .constraint-badge.pk {
+  background: #78350f;
+  color: #fef3c7;
+  border-color: #92400e;
+}
+
+[data-theme="dark"] .constraint-badge.fk {
+  background: #1e3a8a;
+  color: #dbeafe;
+  border-color: #1e40af;
+}
+
+[data-theme="dark"] .constraint-badge.uq {
+  background: #312e81;
+  color: #e0e7ff;
+  border-color: #4338ca;
+}
+
+[data-theme="dark"] .constraint-badge.nn {
+  background: #831843;
+  color: #fce7f3;
+  border-color: #9f1239;
+}
+
+[data-theme="dark"] .constraint-badge.ai {
+  background: #064e3b;
+  color: #d1fae5;
+  border-color: #065f46;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN FOR EDIT TABLE MODAL - ONLY FOR SMALL SCREENS
+   ======================================== */
+
+/* Small Laptops (1280px - 1365px) - Priyasha's HP */
+@media (max-width: 1365px) {
+  .edit-table-modal {
+    width: 95vw;
+    max-width: 1000px;
+    height: 85vh;
+  }
+  
+  .modal-header {
+    padding: 0.75rem;
+  }
+  
+  .table-name-input {
+    font-size: 0.9rem;
+    padding: 0.4rem;
+  }
+  
+  .modal-tabs .tab {
+    padding: 0.6rem 1.2rem;
+    font-size: 13px;
+  }
+  
+  /* Make FK table scrollable horizontally */
+  .fk-table-container {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  
+  .fk-table {
+    font-size: 11px;
+    min-width: 900px; /* Ensure table doesn't shrink too much */
+  }
+  
+  .fk-table th,
+  .fk-table td {
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  
+  .fk-input,
+  .fk-select {
+    font-size: 11px;
+    padding: 5px 6px;
+    min-width: 80px;
+  }
+  
+  .fk-actions button {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* Very Small Laptops (1024px - 1279px) */
+@media (max-width: 1279px) {
+  .edit-table-modal {
+    width: 98vw;
+    max-width: 950px;
+    height: 90vh;
+  }
+  
+  .modal-header {
+    padding: 0.6rem;
+  }
+  
+  .table-name-input {
+    font-size: 0.85rem;
+    padding: 0.35rem;
+  }
+  
+  .modal-tabs .tab {
+    padding: 0.5rem 1rem;
+    font-size: 12px;
+  }
+  
+  .fk-table {
+    font-size: 10px;
+    min-width: 850px;
+  }
+  
+  .fk-table th,
+  .fk-table td {
+    padding: 5px 3px;
+  }
+  
+  .fk-input,
+  .fk-select {
+    font-size: 10px;
+    padding: 4px 5px;
+    min-width: 70px;
+  }
+  
+  .fk-actions button {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  
+  .modal-close {
+    font-size: 1.3rem;
+    min-width: 28px;
+    min-height: 28px;
+  }
+}
+
+/* Tablets (768px - 1023px) */
+@media (max-width: 1023px) {
+  .edit-table-modal {
+    width: 100vw;
+    height: 95vh;
+    max-width: none;
+    border-radius: 0;
+  }
+  
+  .fk-table {
+    font-size: 9px;
+    min-width: 800px;
+  }
+  
+  .fk-table th,
+  .fk-table td {
+    padding: 4px 2px;
+  }
+  
+  .fk-input,
+  .fk-select {
+    font-size: 9px;
+    padding: 3px 4px;
+    min-width: 60px;
+  }
+}
+
+/* Ensure horizontal scroll for FK table on all small screens */
+@media (max-width: 1365px) {
+  .fk-table-wrapper {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Custom scrollbar for FK table */
+  .fk-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+  }
+  
+  .fk-table-wrapper::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+  }
+  
+  .fk-table-wrapper::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+  }
+  
+  .fk-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+  }
+}
